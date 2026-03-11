@@ -1,0 +1,8 @@
+services:
+  analytics:
+    build: .
+    env_file: .env
+    volumes:
+      - ./output:/app/output
+      - ./config:/app/config
+    command: python3 -m src.script_runner --config '${SCRIPT_CONFIG}'

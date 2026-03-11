@@ -1,0 +1,41 @@
+api:
+  base_url: "${API_BASE_URL}"
+  auth_header: "${API_AUTH_HEADER_NAME}"
+  auth_key: "${API_AUTH_KEY}"
+
+  url_pattern: "{base_url}/{entity}/{endpoint}"
+
+  default_params:
+    statDate: "{start_date} - {end_date}"
+    attributionWindow: "{extra_params}"
+
+  default_headers:
+    user-agent: "api-analytics-toolkit/1.0"
+    Accept: "application/json"
+
+  version_param_pattern: "{endpoint}Version"
+  response_data_path: "data"
+
+entity_discovery:
+  mode: "${ENTITY_DISCOVERY_MODE}"
+
+  # Static mode: read from ENTITY_LIST env var
+  static_list: "${ENTITY_LIST}"
+
+  # API mode: call a discovery endpoint
+  api_url: "${ENTITY_API_URL}"
+  api_headers:
+    "${ENTITY_API_HEADER_NAME}": "${ENTITY_API_HEADER_VALUE}"
+  response_path: "partners"
+  entity_name_field: "name"
+
+storage:
+  backend: "${STORAGE_BACKEND}"
+
+  # Local storage
+  local_base_path: "./output"
+
+  # S3 storage
+  s3_bucket: "${S3_BUCKET}"
+  s3_base_path: "${S3_BASE_PATH}"
+  s3_region: "${AWS_REGION}"

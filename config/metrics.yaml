@@ -1,0 +1,291 @@
+metrics:
+  summary:
+    endpoint: campaign
+    identifier: null
+    response_root: "summary"
+    response_type: "object"
+    fields:
+      - name: currency
+        type: str
+        path: ["revenue", "direct"]
+        transform: "split_space_last"
+      - name: impression
+        type: int
+        path: ["impression"]
+      - name: click_rate
+        type: float
+        path: ["clickRate"]
+        transform: "percentage_to_decimal"
+      - name: click
+        type: int
+        path: ["click"]
+      - name: add_to_cart_rate
+        type: float
+        path: ["addToCartRate"]
+        transform: "percentage_to_decimal"
+      - name: add_to_cart
+        type: int
+        path: ["addToCart"]
+      - name: conversion_rate
+        type: float
+        path: ["conversionRate"]
+        transform: "percentage_to_decimal"
+      - name: direct_purchase
+        type: int
+        path: ["conversion", "direct"]
+      - name: assisted_purchase
+        type: int
+        path: ["conversion", "assisted"]
+      - name: direct_revenue
+        type: str
+        path: ["revenue", "direct"]
+        transform: "split_space_first"
+      - name: assisted_revenue
+        type: str
+        path: ["revenue", "assisted"]
+        transform: "split_space_first"
+      - name: average_order_value
+        type: float
+        path: ["averageOrderValue"]
+      - name: active_campaigns
+        type: int
+        path: ["counts", "active"]
+      - name: passive_campaigns
+        type: int
+        path: ["counts", "passive"]
+      - name: test_campaigns
+        type: int
+        path: ["counts", "test"]
+      - name: draft_campaigns
+        type: int
+        path: ["counts", "draft"]
+      - name: entity
+        type: str
+
+  chart:
+    endpoint: chart
+    identifier: "day"
+    response_root: "chart"
+    response_type: "timeseries"
+    fields:
+      - name: day
+        type: str
+      - name: impression
+        type: int
+        path: ["impression"]
+      - name: click_through_rate
+        type: float
+        path: ["clickThroughRate"]
+        transform: "round_4"
+      - name: click
+        type: int
+        path: ["click"]
+      - name: add_to_cart_rate
+        type: float
+        path: ["addToCartRate"]
+        transform: "round_4"
+      - name: add_to_cart
+        type: int
+        path: ["addToCart"]
+      - name: conversion_rate
+        type: float
+        path: ["conversionRate"]
+        transform: "round_4"
+      - name: conversion
+        type: int
+        path: ["conversion"]
+      - name: entity
+        type: str
+
+  campaign:
+    endpoint: campaign
+    identifier: "builder_id"
+    response_root: "campaigns.details"
+    response_type: "array"
+    fields:
+      - name: builder_id
+        type: str
+        path: ["builderId"]
+      - name: campaign_name
+        type: str
+        path: ["campaignName"]
+      - name: campaign_status
+        type: str
+        path: ["status"]
+      - name: currency
+        type: str
+        path: ["averageOrderValueFormatted"]
+        transform: "split_space_last"
+      - name: page_type
+        type: str
+        path: ["pageType"]
+      - name: locale
+        type: str
+        path: ["locale"]
+      - name: platform
+        type: str
+        path: ["platform"]
+      - name: is_api_based
+        type: str
+        path: ["isApiBased"]
+      - name: algorithm
+        type: str
+        path: ["algorithm"]
+      - name: impression
+        type: int
+        path: ["impression"]
+      - name: click_rate
+        type: float
+        path: ["clickRate"]
+        transform: "percentage_to_decimal"
+      - name: click
+        type: int
+        path: ["click"]
+      - name: add_to_cart_rate
+        type: float
+        path: ["addToCartRate"]
+        transform: "percentage_to_decimal"
+      - name: add_to_cart
+        type: int
+        path: ["addToCart"]
+      - name: conversion_rate
+        type: float
+        path: ["conversionRate"]
+        transform: "percentage_to_decimal"
+      - name: direct_purchase
+        type: int
+        path: ["conversion", "direct"]
+      - name: assisted_purchase
+        type: int
+        path: ["conversion", "assisted"]
+      - name: direct_revenue
+        type: str
+        path: ["revenue", "direct"]
+        transform: "to_number"
+      - name: assisted_revenue
+        type: str
+        path: ["revenue", "assisted"]
+        transform: "to_number"
+      - name: average_order_value
+        type: str
+        path: ["averageOrderValue"]
+        transform: "to_number"
+      - name: entity
+        type: str
+
+  product:
+    endpoint: product
+    identifier: "product_id"
+    response_root: "products"
+    response_type: "array"
+    fields:
+      - name: product_id
+        type: str
+        path: ["productId"]
+      - name: product_name
+        type: str
+        path: ["productName"]
+      - name: product_url
+        type: str
+        path: ["productUrl"]
+      - name: product_img_url
+        type: str
+        path: ["imageUrl"]
+      - name: locale
+        type: str
+        path: ["locale"]
+      - name: currency
+        type: str
+        path: ["revenue", "directFormatted"]
+        transform: "split_space_last"
+      - name: impression
+        type: int
+        path: ["impression"]
+      - name: click_rate
+        type: float
+        path: ["clickRate"]
+        transform: "percentage_to_decimal"
+      - name: click
+        type: int
+        path: ["click"]
+      - name: add_to_cart_rate
+        type: float
+        path: ["addToCartRate"]
+        transform: "percentage_to_decimal"
+      - name: add_to_cart
+        type: int
+        path: ["addToCart"]
+      - name: conversion_rate
+        type: float
+        path: ["conversionRate"]
+        transform: "percentage_to_decimal"
+      - name: direct_purchase
+        type: int
+        path: ["conversion", "direct"]
+      - name: assisted_purchase
+        type: int
+        path: ["conversion", "assisted"]
+      - name: direct_revenue
+        type: str
+        path: ["revenue", "direct"]
+        transform: "to_number"
+      - name: assisted_revenue
+        type: str
+        path: ["revenue", "assisted"]
+        transform: "to_number"
+      - name: entity
+        type: str
+
+  category:
+    endpoint: category
+    identifier: "category_name"
+    response_root: "categories"
+    response_type: "array"
+    fields:
+      - name: category_name
+        type: str
+        path: ["categoryName"]
+      - name: currency
+        type: str
+        path: ["revenue", "directFormatted"]
+        transform: "split_space_last"
+      - name: num_of_recommended_products
+        type: int
+        path: ["numberOfProducts"]
+      - name: impression
+        type: int
+        path: ["impression"]
+      - name: click_rate
+        type: float
+        path: ["clickRate"]
+        transform: "percentage_to_decimal"
+      - name: click
+        type: int
+        path: ["click"]
+      - name: add_to_cart_rate
+        type: float
+        path: ["addToCartRate"]
+        transform: "percentage_to_decimal"
+      - name: add_to_cart
+        type: int
+        path: ["addToCart"]
+      - name: conversion_rate
+        type: float
+        path: ["conversionRate"]
+        transform: "percentage_to_decimal"
+      - name: direct_purchase
+        type: int
+        path: ["conversion", "direct"]
+      - name: assisted_purchase
+        type: int
+        path: ["conversion", "assisted"]
+      - name: direct_revenue
+        type: str
+        path: ["revenue", "direct"]
+        transform: "to_number"
+      - name: assisted_revenue
+        type: str
+        path: ["revenue", "assisted"]
+        transform: "to_number"
+      - name: entity
+        type: str
